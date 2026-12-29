@@ -59,10 +59,60 @@
     @media (max-width: 640px) {
       h1 { font-size: clamp(3rem, 15.5vw, 4.8rem); }
     }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (orientation: portrait) {
+      .hero {
+        isolation: isolate;
+        height: 100vh;
+        height: 100svh;
+        background-image: url("assets/hero-mobile.jpg");
+        background-position: center center;
+        background-size: cover;
+      }
+      /* Extend the same photo into any extra space on tall portrait screens. */
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: -24px;
+        z-index: -2;
+        background: url("assets/hero-mobile.jpg") center center / cover no-repeat;
+        background-size: 100% 100%;
+        filter: blur(24px);
+        pointer-events: none;
+      }
+      .hero .hero-portrait {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: auto;
+        left: 0;
+        top: 30%;
+        transform: translateY(-30%);
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+      }
+      .hero::before {
+        background:
+          linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.65) 25%, rgba(0,0,0,0.05) 43%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.12) 100%);
+      }
+    }
+    .hero-portrait { display: none; }
+    @media (orientation: landscape) and (max-height: 520px) {
+      h1 { font-size: clamp(1.75rem, min(11vh, 7.5vw), 3.4rem); font-size: clamp(1.75rem, min(11svh, 7.5vw), 3.4rem); }
+      .label { font-size: 0.7rem; letter-spacing: 0.28em; gap: 0.6rem; margin-bottom: 0.4rem; }
+      .label::before { width: 1.75rem; }
+      .block { bottom: 0; padding-bottom: 1rem; }
+    }
   </style>
 </head>
 <body>
   <main class="hero">
+    <picture>
+      <source media="(orientation: portrait)" srcset="assets/hero-mobile.jpg">
+      <img class="hero-portrait" alt="" aria-hidden="true">
+    </picture>
     <div class="block">
       <p class="label">Coming soon</p>
       <h1>
